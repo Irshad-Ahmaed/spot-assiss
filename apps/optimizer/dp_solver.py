@@ -66,12 +66,12 @@ def solve_optimal_fuel_stops(
             dist = nodes[j]["mile"] - nodes[i]["mile"]
             if dist <= vehicle_range_miles:
                 # Cost of traveling from i to j
-                # If starting node is origin (i == 0), the fuel is free (started full)
-                if i == 0:
+                # If j is the destination node, we do not need to refill, so cost is 0.
+                if j == num_nodes - 1:
                     cost_leg = Decimal("0.0")
                 else:
                     gallons_needed = Decimal(str(dist)) / Decimal(str(mpg))
-                    cost_leg = gallons_needed * nodes[i]["price"]
+                    cost_leg = gallons_needed * nodes[j]["price"]
                     
                 if dp[i] + cost_leg < dp[j]:
                     dp[j] = dp[i] + cost_leg
@@ -103,12 +103,8 @@ def solve_optimal_fuel_stops(
         # Calculate miles from previous stop (or origin)
         miles_from_prev = node["mile"] - prev_mile
         
-        # Find next node in path (either next stop or destination)
-        next_node_idx = stops_indices[idx + 1] if idx + 1 < len(stops_indices) else num_nodes - 1
-        dist_to_next = nodes[next_node_idx]["mile"] - node["mile"]
-        
-        # Gallons needed to reach the next stop (and cost at current stop to buy that fuel)
-        gallons_to_fill = Decimal(str(dist_to_next)) / Decimal(str(mpg))
+        # Gallons needed to fill the tank completely (replace fuel burned from previous stop)
+        gallons_to_fill = Decimal(str(miles_from_prev)) / Decimal(str(mpg))
         cost_at_stop = (gallons_to_fill * station.price).quantize(Decimal("0.01"))
         
         fuel_stops.append(

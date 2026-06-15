@@ -5,6 +5,8 @@ from rest_framework import status
 from django.db import connection
 from django.core.cache import cache
 from django.conf import settings
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
 from .serializers import RouteRequestSerializer
 from apps.services.route_service import RouteService
 from apps.routing.client import ORSRoutingClientError
@@ -44,6 +46,7 @@ class RouteView(APIView):
         except Exception as e:
             return Response({"error": f"Internal server error: {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
+@method_decorator(never_cache, name='dispatch')
 class HealthView(APIView):
     def get(self, request):
         health_status = {
