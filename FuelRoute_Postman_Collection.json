@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "FuelRoute API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/health/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "health",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "Short Route (No Stops)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/route/?origin=New York,NY&destination=Boston,MA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "origin",
+              "value": "New York,NY"
+            },
+            {
+              "key": "destination",
+              "value": "Boston,MA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Medium Route (1 Stop)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/route/?origin=Chicago,IL&destination=Atlanta,GA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "origin",
+              "value": "Chicago,IL"
+            },
+            {
+              "key": "destination",
+              "value": "Atlanta,GA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Long Route (Multiple Stops)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/route/?origin=Los Angeles,CA&destination=Dallas,TX",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "route",
+            ""
+          ],
+          "query": [
+            {
+              "key": "origin",
+              "value": "Los Angeles,CA"
+            },
+            {
+              "key": "destination",
+              "value": "Dallas,TX"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

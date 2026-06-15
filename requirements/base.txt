@@ -1,0 +1,11 @@
+Django>=5.0,<5.2
+djangorestframework>=3.14,<3.16
+redis>=5.0
+django-redis>=5.4
+requests>=2.31
+shapely>=2.0
+pandas>=2.1
+python-dotenv>=1.0
+psycopg2-binary>=2.9
+dj-database-url>=2.1
+gunicorn>=21.2
